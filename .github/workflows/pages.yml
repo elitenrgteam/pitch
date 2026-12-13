@@ -18,6 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decode base64 media in new folders (closers-video, aurora-proposal, loan-docs)
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib
+          for folder in ("closers-video", "aurora-proposal", "loan-docs"):
+              for f in sorted(pathlib.Path(folder).glob("*")):
+                  if f.suffix.lower() not in (".mp4", ".png"):
+                      continue
+                  data = f.read_bytes()
+                  if data[:4] == b"\x89PNG" or data[4:8] == b"ftyp":
+                      continue
+                  dec = base64.b64decode(data.strip(), validate=True)
+                  assert dec[:4] == b"\x89PNG" or dec[4:8] == b"ftyp", f
+                  f.write_bytes(dec)
+                  print("decoded", f, len(dec))
+          PY
       - uses: actions/configure-pages@v5
         with:
           enablement: true
