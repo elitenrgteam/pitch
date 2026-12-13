@@ -21,10 +21,11 @@
   select { -webkit-appearance: none; appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23224969' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 9px; }
   input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
   .seg { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:8px; }
-  #tfSeg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tfSeg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #daysSeg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 480px) { #daysSeg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 359px) { #styleSeg button { font-size: 14px; padding: 0 2px; } }
+  @media (max-width: 359px) { #tfSeg button { font-size: 14px; padding: 0 2px; } }
   .seg button { width: 100%; min-width: 0; height: 48px; padding: 0 6px; font-size: 16px; line-height: 1.2; white-space: nowrap; border-radius: 999px; border: 1px solid var(--line); background:#fff; color: var(--navy); cursor:pointer; }
   .seg button[aria-pressed="true"] { background: var(--navy); color:#fff; border-color: var(--navy); }
   .row { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -223,7 +224,7 @@
     syncSeg($("tfSeg")); syncSeg($("daysSeg"));
 
     var goal = Math.max(0, num($("goal").value));
-    var perYear = tf === "year" ? goal : goal * 12;
+    var perYear = tf === "year" ? goal : tf === "week" ? goal * 52 : goal * 12;
     var perMonth = perYear / 12;
     var perWeek = perYear / 52;
     var d = num(days);
@@ -248,7 +249,7 @@
   ["goal", "ratio", "doorsPer", "convsPer"].forEach(function (id) { $(id).addEventListener("input", render); });
 
   function init() {
-    buildSeg($("tfSeg"), [{ value: "month", label: "Per Month" }, { value: "year", label: "Per Year" }], function () { return tf; }, function (v) { tf = v; });
+    buildSeg($("tfSeg"), [{ value: "week", label: "Per Week" }, { value: "month", label: "Per Month" }, { value: "year", label: "Per Year" }], function () { return tf; }, function (v) { tf = v; });
     buildSeg($("daysSeg"), [{ value: "4", label: "4 Days/Week" }, { value: "5", label: "5 Days/Week" }, { value: "6", label: "6 Days/Week" }, { value: "7", label: "7 Days/Week" }], function () { return days; }, function (v) { days = v; });
     render();
     if (lsGet(UNLOCK_KEY) === CODE_HASH) unlock();
