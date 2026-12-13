@@ -18,6 +18,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reassemble split base64 files (*.partNN) in new folders
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          groups = {}
+          for folder in ("closers-video", "aurora-proposal", "loan-docs"):
+              for f in sorted(pathlib.Path(folder).glob("*.part*")):
+                  m = re.match(r"^(.*)\.part(\d+)$", f.name)
+                  if m:
+                      groups.setdefault(f.parent / m.group(1), []).append((int(m.group(2)), f))
+          for target, parts in groups.items():
+              parts.sort()
+              assert [i for i, _ in parts] == list(range(len(parts))), target
+              with open(target, "wb") as out:
+                  for _, f in parts:
+                      out.write(f.read_bytes())
+              for _, f in parts:
+                  f.unlink()
+              print("reassembled", target, len(parts), "parts", target.stat().st_size)
+          PY
       - name: Decode base64 media in new folders (closers-video, aurora-proposal, loan-docs)
         run: |
           python3 - <<'PY'
