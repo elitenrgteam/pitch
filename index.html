@@ -97,6 +97,7 @@
   <div class="track" id="track" tabindex="0" aria-label="Pitches. Swipe left or right, or use arrow keys.">
     <section class="slide" aria-label="VPP"><img data-b64="1-vpp.png" alt="VPP pitch" width="1875" height="1967"></section>
     <section class="slide" aria-label="Net Metering"><img data-b64="2-net-metering.png" alt="Net Metering pitch" width="1875" height="1967" loading="lazy"></section>
+    <section class="slide" aria-label="Net Metering 2"><img data-b64="3-net-metering-2.png" alt="Net Metering 2 pitch" width="1875" height="1967" loading="lazy"></section>
   </div>
   <button class="nav prev" id="prev" aria-label="Previous pitch">&#8249;</button>
   <button class="nav next" id="next" aria-label="Next pitch">&#8250;</button>
@@ -111,7 +112,7 @@
 
 <script>
 (function () {
-  var names = ["VPP", "Net Metering"];
+  var names = ["VPP", "Net Metering", "Net Metering 2"];
   var multi = names.length > 1;
   var track = document.getElementById("track");
   var dots = document.getElementById("dots");
