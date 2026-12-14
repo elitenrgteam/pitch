@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EBEDF1">
+<title>Objection Handling | Elite NRG</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #EBEDF1; --ink: #1f3d5c; --muted: #7b8798; --accent: #7cb518; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); }
+  body {
+    height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  header {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: calc(6px + env(safe-area-inset-top)) 12px 2px;
+    gap: 2px;
+  }
+  header img.logo { height: 26px; width: auto; display: block; }
+  h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .2px; line-height: 1.2; }
+
+  .stage { position: relative; flex: 1 1 auto; min-height: 0; }
+  .track {
+    height: 100%;
+    display: flex;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 100%; width: 100%; height: 100%;
+    scroll-snap-align: center; scroll-snap-stop: always;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4px 12px;
+  }
+  .slide img {
+    display: block;
+    max-width: 100%; max-height: 100%;
+    width: auto; height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(20, 40, 70, .12);
+    -webkit-user-drag: none;
+  }
+
+  .nav {
+    display: none;
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.85); color: var(--ink);
+    font-size: 22px; line-height: 40px; text-align: center; cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0,0,0,.15);
+  }
+  .nav.prev { left: 8px; } .nav.next { right: 8px; }
+  .nav[disabled] { opacity: .3; cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .nav { display: block; } }
+
+  footer {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 4px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .label { font-size: 15px; font-weight: 700; line-height: 1.2; min-height: 18px; }
+  .dots { display: flex; justify-content: center; gap: 0; margin-top: 4px; }
+  .dots button {
+    border: 0; background: transparent; padding: 4px 3px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font: inherit; color: var(--muted);
+  }
+  .dots .dot { width: 8px; height: 8px; border-radius: 50%; background: #b9c1cc; transition: background .2s, transform .2s; }
+  .dots .name { font-size: 11px; line-height: 1; }
+  .dots button[aria-current="true"] { color: var(--ink); font-weight: 700; }
+  .dots button[aria-current="true"] .dot { background: var(--ink); transform: scale(1.25); }
+  .count { font-size: 12px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  body.single .track { overflow-x: hidden; }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" data-b64="logo.png" alt="Elite NRG">
+  <h1>Objection Handling</h1>
+</header>
+
+<main class="stage">
+  <div class="track" id="track" tabindex="0" aria-label="Objection handling slides. Swipe left or right, or use arrow keys.">
+    <section class="slide" aria-label="Cover"><img data-b64="01-cover.png" alt="Objection Handling cover" width="1250" height="1312"></section>
+    <section class="slide" aria-label="Not interested"><img data-b64="02-not-interested.png" alt="Objection: Not interested. Why they say it: They get knocked on a lot and want the conversation over quickly. What to say: Totally fair, and I’m not here to sell you anything today. I’m just letting homeowners in this neighborhood know about the solar and battery options available and setting up quick visits to see if a home even qualifies. Would you be opposed to having a specialist stop by to take a look?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Busy"><img data-b64="03-busy.png" alt="Objection: I’m busy right now. Why they say it: Bad timing, or it’s an easy way to end the conversation. What to say: No problem at all, I’ll be quick. That’s actually why I’m here, to find a better time than right now. It’s a short visit, and I’m not asking you to decide anything today. Which is better for you, an evening this week or the weekend?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Cost"><img data-b64="04-cost.png" alt="Objection: How much does it cost?. Why they say it: They want to know if it’s worth their time, or they’re afraid of a big number. What to say: Great question, and I’d rather you get a real answer than a guess from me. It depends on your home, your usage, and how you’d like to pay, like a loan, a lease or a PPA, so I don’t quote prices at the door. A specialist looks at your home and walks you through the exact options. Would tomorrow evening or the weekend be better for a quick visit?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="I rent"><img data-b64="05-i-rent.png" alt="Objection: I rent. Why they say it: They don’t think they can make the decision on solar. What to say: Thanks for being upfront, and you’re right, the owner makes the call on solar. I’d be glad to talk with them. And if you know a friend or family member nearby who owns their home, I’d love to meet them too. Do you know who owns the property, or anyone close by who might be open to a quick visit?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Other solar co."><img data-b64="06-other-solar-co.png" alt="Objection: Another solar company already came by / I’m talking to someone else. Why they say it: They already have a quote, or they feel loyal to the first rep. What to say: That’s smart, it’s good to compare. I’m not asking you to switch or decide anything. A specialist can show you what we’d do for your home so you can put it side by side with what you already have. Would you be open to a quick visit so you can compare, evening or weekend?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Bad experience"><img data-b64="07-bad-experience.png" alt="Objection: My friend or neighbor had a bad experience with solar. Why they say it: They trust someone they know, and they’re afraid of getting burned. What to say: I’m sorry to hear that, and I’d want to be careful too. I can’t speak for what happened to them, but it’s a good reason to get clear answers before you decide anything. That’s what the visit is for, and you can ask the specialist anything. Would you be open to hearing how it would work for your home so you can compare it to what you heard?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Spouse"><img data-b64="08-spouse.png" alt="Objection: I need to talk to my spouse. Why they say it: It’s a big decision, and they want their partner involved. What to say: Absolutely, it’s a big decision and both of you should be part of it. That’s why I schedule the visit for a time when you’re both home, so you hear it together. What day and time would work best for the two of you?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Low bill"><img data-b64="09-low-bill.png" alt="Objection: My bill isn’t that high. Why they say it: They don’t see a reason to change, or they think solar is only for big bills. What to say: That’s good to hear, and it’s helpful to know. For a lot of homeowners it’s about more than the bill. It’s about owning their power and being energy independent. A specialist will look at your home and tell you honestly whether it makes sense. Would you be opposed to a quick visit to see if it fits for you?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Moving"><img data-b64="10-moving.png" alt="Objection: I’m moving soon. Why they say it: They think solar wouldn’t be worth it if they won’t be there long. What to say: Thanks for telling me. Whether solar makes sense depends on your timeline and your plans, and that’s exactly what a specialist can talk through with you. There’s no pressure, and nothing gets decided at the door. Would a short visit be worth it to see if it fits your timeline?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Winter / snow"><img data-b64="11-winter-snow.png" alt="Objection: Solar doesn’t work in Colorado winters / snow. Why they say it: They’ve heard solar needs warm weather, or they worry about snow on the roof. What to say: That’s a common question. Panels run on sunlight, not heat, so cold doesn’t stop them. Every roof is different, so a specialist checks yours and tells you what to expect for your home. Would you like them to take a look at your roof, evening or weekend?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Lien / loan"><img data-b64="12-lien-loan.png" alt="Objection: I don’t want a lien or loan on my house. Why they say it: They worry about debt or about something tied to their home. What to say: I hear you, and that’s a smart thing to think about. A loan isn’t the only way to go. There are loans, leases and PPAs, and which one fits depends on the homeowner. A specialist explains how each one works, and you decide if any of them makes sense. Would you be open to a quick visit so you can hear the options and decide for yourself?" width="1250" height="1312" loading="lazy"></section>
+    <section class="slide" aria-label="Flyer"><img data-b64="13-flyer.png" alt="Objection: Just leave me a flyer. Why they say it: It’s a polite way to end the conversation without saying no. What to say: Happy to leave one. The honest truth is a flyer can’t tell you if solar works for your home, and a short visit with a specialist can. There’s no obligation, and you can ask whatever you want. Can I put you down for a quick visit this week and still leave you the flyer?" width="1250" height="1312" loading="lazy"></section>
+  </div>
+  <button class="nav prev" id="prev" aria-label="Previous slide">&#8249;</button>
+  <button class="nav next" id="next" aria-label="Next slide">&#8250;</button>
+</main>
+
+<footer>
+  <div class="label" id="label" aria-live="polite"></div>
+  <div class="dots" id="dots" role="tablist" aria-label="Choose a slide"></div>
+  <div class="count" id="count"></div>
+  <div class="hint" id="hint">Swipe left or right</div>
+</footer>
+
+<script>
+(function () {
+  var names = ["Cover", "Not interested", "Busy", "Cost", "I rent", "Other solar co.", "Bad experience", "Spouse", "Low bill", "Moving", "Winter / snow", "Lien / loan", "Flyer"];
+  var multi = names.length > 1;
+  var track = document.getElementById("track");
+  var dots = document.getElementById("dots");
+  var label = document.getElementById("label");
+  var count = document.getElementById("count");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var current = 0;
+
+  names.forEach(function (n, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", n);
+    b.innerHTML = '<span class="dot"></span>';
+    b.addEventListener("click", function () { go(i); });
+    dots.appendChild(b);
+  });
+
+  function render() {
+    label.textContent = names[current];
+    count.textContent = (current + 1) + " / " + names.length;
+    Array.prototype.forEach.call(dots.children, function (b, i) {
+      b.setAttribute("aria-current", i === current ? "true" : "false");
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === names.length - 1;
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(names.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    current = i;
+    render();
+  }
+
+  var ticking = false;
+  track.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      i = Math.max(0, Math.min(names.length - 1, i));
+      if (i !== current) { current = i; render(); }
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener("resize", function () {
+    track.scrollLeft = current * track.clientWidth;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(names.length - 1); }
+  });
+
+  prev.addEventListener("click", function () { go(current - 1); });
+  next.addEventListener("click", function () { go(current + 1); });
+
+  if (!multi) {
+    // One pitch only: no dots, no swipe hint, no arrows; just the label and "1 / 1".
+    dots.style.display = "none";
+    document.getElementById("hint").style.display = "none";
+    prev.style.display = "none";
+    next.style.display = "none";
+    document.body.classList.add("single");
+  }
+
+  render();
+})();
+</script>
+<script>
+(function () {
+  var cache = {};
+  function load(path) {
+    if (!cache[path]) cache[path] = fetch(path).then(function (r) { return r.text(); }).then(function (t) {
+      t = t.trim();
+      return t.indexOf("iVBOR") === 0 ? "data:image/png;base64," + t : path;
+    });
+    return cache[path];
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-b64]"), function (img) {
+    load(img.getAttribute("data-b64")).then(function (u) { img.src = u; });
+  });
+})();
+</script>
+</body>
+</html>
